@@ -7,12 +7,34 @@ namespace TaskPlannerWPF.Views;
 
 public partial class AddTaskWindow : Window
 {
+    private readonly TaskItem? _taskBeingEdited;
     public TaskItem? CreatedTask { get; private set; }
 
-    public AddTaskWindow()
+    public AddTaskWindow(TaskItem? taskToEdit = null)
     {
         InitializeComponent();
-        DeadlinePicker.SelectedDate = DateTime.Today;
+        _taskBeingEdited = taskToEdit;
+
+        if (taskToEdit is null)
+        {
+            Title = "Новая задача";
+            WindowTitleText.Text = "Новая задача ♡";
+            SubtitleText.Text = "Заполни детали, чтобы ничего не забыть.";
+            DeadlinePicker.SelectedDate = DateTime.Today;
+            PriorityBox.SelectedIndex = 1;
+        }
+        else
+        {
+            Title = "Редактирование задачи";
+            WindowTitleText.Text = "Изменить задачу ✎";
+            SubtitleText.Text = "Внеси изменения и сохрани их.";
+            TitleBox.Text = taskToEdit.Title;
+            DescriptionBox.Text = taskToEdit.Description;
+            DeadlinePicker.SelectedDate = taskToEdit.Deadline;
+            PriorityBox.SelectedIndex = (int)taskToEdit.Priority;
+            SaveButton.Content = "Сохранить изменения";
+        }
+
         TitleBox.Focus();
     }
 
@@ -36,11 +58,12 @@ public partial class AddTaskWindow : Window
 
         CreatedTask = new TaskItem
         {
+            Id = _taskBeingEdited?.Id ?? Guid.NewGuid(),
             Title = title,
             Description = DescriptionBox.Text.Trim(),
             Deadline = (DeadlinePicker.SelectedDate ?? DateTime.Today).Date,
             Priority = priority,
-            Status = TaskStatus.Активная
+            Status = _taskBeingEdited?.Status ?? TaskStatus.Активная
         };
         DialogResult = true;
     }

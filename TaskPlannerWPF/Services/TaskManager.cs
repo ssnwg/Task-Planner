@@ -4,7 +4,7 @@ using TaskStatus = TaskPlannerWPF.Models.TaskStatus;
 
 namespace TaskPlannerWPF.Services;
 
-/// <summary>Единое место для добавления, удаления, изменения, фильтрации и сортировки задач.</summary>
+/// <summary>Единое место для добавления, редактирования, удаления, фильтрации и сортировки задач.</summary>
 public sealed class TaskManager
 {
     private readonly ObservableCollection<TaskItem> _tasks = new();
@@ -43,12 +43,26 @@ public sealed class TaskManager
     public void AddTask(TaskItem task)
     {
         ArgumentNullException.ThrowIfNull(task);
-        if (string.IsNullOrWhiteSpace(task.Title)) throw new ArgumentException("У задачи должно быть название.", nameof(task));
-        if (!Enum.IsDefined(task.Priority)) throw new ArgumentException("Выбран неизвестный приоритет задачи.", nameof(task));
-        if (!Enum.IsDefined(task.Status)) throw new ArgumentException("Выбран неизвестный статус задачи.", nameof(task));
+        ValidateTask(task);
         if (task.Id == Guid.Empty || _tasks.Any(existing => existing.Id == task.Id)) task.Id = Guid.NewGuid();
         _tasks.Add(task);
         OnTasksChanged(task, "added");
+    }
+
+    public bool UpdateTask(Guid id, TaskItem updatedTask)
+    {
+        ArgumentNullException.ThrowIfNull(updatedTask);
+        ValidateTask(updatedTask);
+        TaskItem? existing = _tasks.FirstOrDefault(item => item.Id == id);
+        if (existing is null) return false;
+
+        existing.Title = updatedTask.Title;
+        existing.Description = updatedTask.Description;
+        existing.Deadline = updatedTask.Deadline;
+        existing.Priority = updatedTask.Priority;
+        existing.Status = updatedTask.Status;
+        OnTasksChanged(existing, "updated");
+        return true;
     }
 
     public bool DeleteTask(Guid id)
@@ -85,6 +99,16 @@ public sealed class TaskManager
             "По приоритету" => result.OrderByDescending(task => task.Priority).ThenBy(task => task.Deadline).ThenBy(task => task.Title),
             _ => result.OrderBy(task => task.Deadline).ThenByDescending(task => task.Priority).ThenBy(task => task.Title)
         };
+    }
+
+    private static void ValidateTask(TaskItem task)
+    {
+        if (string.IsNullOrWhiteSpace(task.Title))
+            throw new ArgumentException("У задачи должно быть название.", nameof(task));
+        if (!Enum.IsDefined(task.Priority))
+            throw new ArgumentException("Выбран неизвестный приоритет задачи.", nameof(task));
+        if (!Enum.IsDefined(task.Status))
+            throw new ArgumentException("Выбран неизвестный статус задачи.", nameof(task));
     }
 
     private void OnTasksChanged(TaskItem? task, string action) =>

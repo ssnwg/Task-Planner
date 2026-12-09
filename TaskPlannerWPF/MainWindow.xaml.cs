@@ -55,6 +55,27 @@ public partial class MainWindow : Window
         }
     }
 
+    private void EditTask_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: Guid id }) return;
+        TaskItem? task = _manager.Tasks.FirstOrDefault(item => item.Id == id);
+        if (task is null) return;
+
+        var dialog = new AddTaskWindow(task) { Owner = this };
+        if (dialog.ShowDialog() != true || dialog.CreatedTask is null) return;
+
+        try
+        {
+            _manager.UpdateTask(id, dialog.CreatedTask);
+            SaveTasks();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Не удалось изменить задачу.\n\n" + ex.Message,
+                "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
     private void DeleteTask_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: Guid id }) return;

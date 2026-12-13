@@ -18,14 +18,14 @@
      </Border>
     </Grid>
       <UniformGrid Columns="3" Margin="0,0,0,28">
-      <Border Background="#E5F5EF" CornerRadius="22" Padding="24" Margin="0,0,14,0">
-       <StackPanel><TextBlock Text="✓" FontSize="30" Foreground="#5AA98F"/><TextBlock x:Name="TotalCountText" Text="0" FontSize="32" FontWeight="SemiBold" Foreground="#242126" Margin="0,5,0,0"/><TextBlock Text="Задач всего" Foreground="#788B84" FontSize="14"/></StackPanel>
+      <Border Background="#EAF3E7" CornerRadius="22" Padding="24" Margin="0,0,14,0">
+       <StackPanel><TextBlock Text="✓" FontSize="30" Foreground="#7FAF86"/><TextBlock x:Name="TotalCountText" Text="0" FontSize="32" FontWeight="SemiBold" Foreground="#242126" Margin="0,5,0,0"/><TextBlock Text="Задач всего" Foreground="#788C78" FontSize="14"/></StackPanel>
       </Border>
       <Border Background="#FCEAF0" CornerRadius="22" Padding="24" Margin="0,0,14,0">
        <StackPanel><TextBlock Text="▦" FontSize="30" Foreground="#D68BA3"/><TextBlock x:Name="DoneCountText" Text="0" FontSize="32" FontWeight="SemiBold" Foreground="#242126" Margin="0,5,0,0"/><TextBlock Text="Выполнено" Foreground="#9B7884" FontSize="14"/></StackPanel>
       </Border>
-      <Border Background="#E5F5EF" CornerRadius="22" Padding="24">
-       <StackPanel><TextBlock Text="◷" FontSize="30" Foreground="#5AA98F"/><TextBlock x:Name="RemainingCountText" Text="0" FontSize="32" FontWeight="SemiBold" Foreground="#242126" Margin="0,5,0,0"/><TextBlock Text="Осталось" Foreground="#788B84" FontSize="14"/></StackPanel>
+      <Border Background="#EAF3E7" CornerRadius="22" Padding="24">
+       <StackPanel><TextBlock Text="◷" FontSize="30" Foreground="#7FAF86"/><TextBlock x:Name="RemainingCountText" Text="0" FontSize="32" FontWeight="SemiBold" Foreground="#242126" Margin="0,5,0,0"/><TextBlock Text="Осталось" Foreground="#788C78" FontSize="14"/></StackPanel>
       </Border>
      </UniformGrid>
      <Button Content="＋    Добавить задачу" Style="{StaticResource PrimaryButton}" Click="AddTask_Click" HorizontalAlignment="Stretch" FontSize="19" Padding="20,17" Margin="0,0,0,28"/>
@@ -46,8 +46,8 @@
         <Grid>
          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <Border Width="38" Height="38" CornerRadius="19" Background="#E5F5EF" Margin="0,0,15,0">
-           <TextBlock Text="✓" FontSize="21" Foreground="#5AA98F" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Border Width="38" Height="38" CornerRadius="19" Background="#EAF3E7" Margin="0,0,15,0">
+           <TextBlock Text="✓" FontSize="21" Foreground="#7FAF86" HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
           <StackPanel VerticalAlignment="Center">
            <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" Foreground="#393238"/>
@@ -56,12 +56,12 @@
           </StackPanel>
          </StackPanel>
          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-          <Border Background="#E5F5EF" CornerRadius="18" Padding="12,7" Margin="0,0,10,0">
-           <TextBlock Text="{Binding PriorityText}" Foreground="#568A7B" FontSize="12"/>
+          <Border Background="#EAF3E7" CornerRadius="18" Padding="12,7" Margin="0,0,10,0">
+           <TextBlock Text="{Binding PriorityText}" Foreground="#658D69" FontSize="12"/>
           </Border>
           <Button Content="Изменить" Tag="{Binding Id}" Click="EditTask_Click" Style="{StaticResource LightButton}" Padding="11,8" Margin="0,0,7,0"/>
           <Button Content="✓" Tag="{Binding Id}" Click="ToggleStatus_Click" Style="{StaticResource PrimaryButton}" Padding="11,8" Margin="0,0,7,0"/>
-          <Button Content="•••" Tag="{Binding Id}" Click="DeleteTask_Click" Style="{StaticResource LightButton}" Padding="10,8"/>
+          <Button Content="•••" Tag="{Binding Id}" Click="MoreOptions_Click" Style="{StaticResource LightButton}" Padding="10,8"/>
          </StackPanel>
         </Grid>
        </Border>

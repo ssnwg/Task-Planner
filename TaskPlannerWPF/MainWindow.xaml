@@ -17,20 +17,7 @@
       </StackPanel>
      </Border>
     </Grid>
-     <Grid Margin="0,0,0,32">
-      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-      <Border Background="#F5F5F6" CornerRadius="28" Padding="16,8" MaxWidth="650" HorizontalAlignment="Stretch">
-       <DockPanel>
-        <TextBlock Text="⌕" FontSize="29" Foreground="#4F4A4D" Margin="0,0,12,0" VerticalAlignment="Center"/>
-        <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" BorderThickness="0" Background="Transparent" FontSize="17" Padding="2,8" ToolTip="Поиск задач" />
-       </DockPanel>
-      </Border>
-      <Button Grid.Column="1" Content="♧" FontSize="27" Background="Transparent" BorderThickness="0" Foreground="#29252A" Margin="24,0,18,0" VerticalAlignment="Center"/>
-      <Border Grid.Column="2" Width="54" Height="54" CornerRadius="27" Background="#FCE8EF" VerticalAlignment="Center">
-       <TextBlock Text="♡" FontSize="27" Foreground="#B96F88" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-      </Border>
-     </Grid>
-     <UniformGrid Columns="3" Margin="0,0,0,28">
+      <UniformGrid Columns="3" Margin="0,0,0,28">
       <Border Background="#E5F5EF" CornerRadius="22" Padding="24" Margin="0,0,14,0">
        <StackPanel><TextBlock Text="✓" FontSize="30" Foreground="#5AA98F"/><TextBlock x:Name="TotalCountText" Text="0" FontSize="32" FontWeight="SemiBold" Foreground="#242126" Margin="0,5,0,0"/><TextBlock Text="Задач всего" Foreground="#788B84" FontSize="14"/></StackPanel>
       </Border>

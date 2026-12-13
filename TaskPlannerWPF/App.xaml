@@ -4,14 +4,14 @@
  <Application.Resources>
   <SolidColorBrush x:Key="Ink" Color="#51434B"/>
   <SolidColorBrush x:Key="Muted" Color="#9A858E"/>
-  <SolidColorBrush x:Key="Mint" Color="#80CDB6"/>
-  <SolidColorBrush x:Key="MintDark" Color="#4F9F89"/>
-  <SolidColorBrush x:Key="MintPale" Color="#E5F5EF"/>
+  <SolidColorBrush x:Key="Mint" Color="#C8E2C5"/>
+  <SolidColorBrush x:Key="MintDark" Color="#6F9D75"/>
+  <SolidColorBrush x:Key="MintPale" Color="#EAF3E7"/>
   <SolidColorBrush x:Key="Pink" Color="#EFAFC1"/>
   <SolidColorBrush x:Key="PinkDark" Color="#B96F88"/>
   <SolidColorBrush x:Key="PinkPale" Color="#FCEAF0"/>
   <Style TargetType="Button" x:Key="PrimaryButton">
-   <Setter Property="Background" Value="#80CDB6"/><Setter Property="Foreground" Value="#294E43"/>
+   <Setter Property="Background" Value="#C8E2C5"/><Setter Property="Foreground" Value="#35583A"/>
    <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="18,11"/>
    <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">

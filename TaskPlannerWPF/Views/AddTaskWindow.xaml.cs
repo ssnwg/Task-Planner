@@ -26,7 +26,7 @@ public partial class AddTaskWindow : Window
         else
         {
             Title = "Редактирование задачи";
-            WindowTitleText.Text = "Изменить задачу ✎";
+            WindowTitleText.Text = "Изменить задачу";
             SubtitleText.Text = "Внеси изменения и сохрани их.";
             TitleBox.Text = taskToEdit.Title;
             DescriptionBox.Text = taskToEdit.Description;

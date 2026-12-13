@@ -1,63 +1,22 @@
 <Window x:Class="TaskPlannerWPF.MainWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="Планер задач" Height="900" Width="1440" MinHeight="760" MinWidth="1100"
+ Title="Планер задач" Height="900" Width="1440" MinHeight="760" MinWidth="1000"
  WindowStartupLocation="CenterScreen" Background="#FFF9FA" FontFamily="Segoe UI"
  Closing="Window_Closing">
- <Window.Resources>
-  <Style x:Key="NavButton" TargetType="Button">
-   <Setter Property="Background" Value="Transparent"/>
-   <Setter Property="Foreground" Value="#66565E"/>
-   <Setter Property="BorderThickness" Value="0"/>
-   <Setter Property="HorizontalContentAlignment" Value="Left"/>
-   <Setter Property="Padding" Value="16,13"/>
-   <Setter Property="FontSize" Value="16"/>
-   <Setter Property="Margin" Value="0,5,0,5"/>
-   <Setter Property="Cursor" Value="Hand"/>
-   <Setter Property="Template">
-    <Setter.Value><ControlTemplate TargetType="Button">
-     <Border Background="{TemplateBinding Background}" CornerRadius="16" Padding="{TemplateBinding Padding}">
-      <ContentPresenter VerticalAlignment="Center"/>
-     </Border>
-    </ControlTemplate></Setter.Value>
-   </Setter>
-  </Style>
-  <Style x:Key="RoundAction" TargetType="Button" BasedOn="{StaticResource LightButton}">
-   <Setter Property="Padding" Value="10,7"/>
-   <Setter Property="FontSize" Value="12"/>
-  </Style>
- </Window.Resources>
  <Grid Margin="18">
-  <Grid.ColumnDefinitions><ColumnDefinition Width="270"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-  <Border Grid.Column="0" Background="White" CornerRadius="28,0,0,28" Padding="24">
-   <DockPanel LastChildFill="True">
-    <StackPanel DockPanel.Dock="Top">
-     <Border Width="76" Height="76" CornerRadius="22" Background="#F8C7D5" HorizontalAlignment="Center" Margin="0,24,0,24">
-      <TextBlock Text="✓" FontSize="48" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-     </Border>
-     <TextBlock Text="Планер&#10;задач" FontSize="27" FontWeight="SemiBold" Foreground="#242126" TextAlignment="Center" Margin="0,0,0,42"/>
-     <Button Content="⌂    Сегодня" Style="{StaticResource NavButton}" Background="#FCE8EF" Foreground="#934D65" FontWeight="SemiBold"/>
-     <Button Content="▦    Календарь" Style="{StaticResource NavButton}"/>
-     <Button Content="▥    Статистика" Style="{StaticResource NavButton}"/>
-     <Button Content="⚙    Настройки" Style="{StaticResource NavButton}"/>
-    </StackPanel>
-    <StackPanel DockPanel.Dock="Bottom">
-     <Border Background="#FCE8EF" CornerRadius="22" Padding="18" Margin="0,0,0,28">
-      <StackPanel>
-       <TextBlock Text="Ты справишься!" FontSize="22" FontStyle="Italic" Foreground="#8F5368" TextAlignment="Center" Margin="0,8,0,8"/>
-       <TextBlock Text="♡" FontSize="34" Foreground="#EFAFC1" TextAlignment="Center"/>
-       <TextBlock Text="Маленькие шаги —&#10;большие результаты" FontSize="13" Foreground="#A77788" TextAlignment="Center"/>
-      </StackPanel>
-     </Border>
-     <Border Background="#FFF8FA" CornerRadius="24" Padding="12">
-      <TextBlock Text="☼       ●       ☾" FontSize="19" Foreground="#6C9F91" HorizontalAlignment="Center"/>
-     </Border>
-    </StackPanel>
-   </DockPanel>
-  </Border>
-  <Border Grid.Column="1" Background="White" CornerRadius="0,28,28,0" Padding="34,28">
+  <Border Background="White" CornerRadius="28" Padding="38,32">
    <ScrollViewer VerticalScrollBarVisibility="Auto">
     <StackPanel>
+    <Grid Margin="0,0,0,34">
+     <TextBlock Text="Планер задач" FontSize="38" FontWeight="Bold" Foreground="#242126" VerticalAlignment="Center"/>
+     <Border Background="#FCEAF0" CornerRadius="20" Padding="18,12" HorizontalAlignment="Right" VerticalAlignment="Center">
+      <StackPanel Orientation="Horizontal">
+       <TextBlock Text="▦" FontSize="19" Foreground="#B96F88" Margin="0,0,10,0"/>
+       <TextBlock x:Name="CurrentDateText" Text="13 декабря 2026" FontSize="16" FontWeight="SemiBold" Foreground="#995E72" VerticalAlignment="Center"/>
+      </StackPanel>
+     </Border>
+    </Grid>
      <Grid Margin="0,0,0,32">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <Border Background="#F5F5F6" CornerRadius="28" Padding="16,8" MaxWidth="650" HorizontalAlignment="Stretch">
@@ -69,15 +28,6 @@
       <Button Grid.Column="1" Content="♧" FontSize="27" Background="Transparent" BorderThickness="0" Foreground="#29252A" Margin="24,0,18,0" VerticalAlignment="Center"/>
       <Border Grid.Column="2" Width="54" Height="54" CornerRadius="27" Background="#FCE8EF" VerticalAlignment="Center">
        <TextBlock Text="♡" FontSize="27" Foreground="#B96F88" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-      </Border>
-     </Grid>
-     <Grid Margin="0,0,0,28">
-      <StackPanel>
-       <TextBlock Text="Доброе утро! ♡" FontSize="38" FontWeight="Bold" Foreground="#242126"/>
-       <TextBlock Text="Пусть сегодня будет продуктивный день ♡" FontSize="19" Foreground="#81777C" Margin="0,8,0,0"/>
-      </StackPanel>
-      <Border Width="170" Height="120" Background="#FCEAF0" CornerRadius="70,20,70,20" HorizontalAlignment="Right" VerticalAlignment="Center" Opacity="0.9">
-       <TextBlock Text="♡" FontSize="70" Foreground="#EFAFC1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
       </Border>
      </Grid>
      <UniformGrid Columns="3" Margin="0,0,0,28">

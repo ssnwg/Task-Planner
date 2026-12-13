@@ -78,9 +78,30 @@ public partial class MainWindow : Window
         }
     }
 
+    private void MoreOptions_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button button || button.Tag is not Guid id) return;
+
+        var menu = new ContextMenu();
+        var deleteItem = new MenuItem { Header = "Удалить задачу", Tag = id };
+        deleteItem.Click += DeleteTask_Click;
+        menu.Items.Add(deleteItem);
+        menu.PlacementTarget = button;
+        menu.IsOpen = true;
+    }
+
     private void DeleteTask_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button { Tag: Guid id }) return;
+        if (sender is not MenuItem { Tag: Guid id }) return;
+
+        MessageBoxResult answer = MessageBox.Show(
+            "Ты действительно хочешь удалить эту задачу?",
+            "Подтверждение удаления",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question);
+
+        if (answer != MessageBoxResult.Yes) return;
+
         _manager.DeleteTask(id);
         SaveTasks();
     }

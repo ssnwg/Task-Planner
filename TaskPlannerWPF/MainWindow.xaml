@@ -68,9 +68,6 @@
       </DataTemplate></ItemsControl.ItemTemplate>
      </ItemsControl>
      <TextBlock x:Name="EmptyText" Text="Пока задач нет ♡" Foreground="#B39AA4" HorizontalAlignment="Center" Margin="0,30,0,0"/>
-     <Border Background="#E5F5EF" CornerRadius="22" Padding="22" Margin="0,22,0,0">
-      <StackPanel><TextBlock Text="✦   Отличный настрой!" FontSize="20" FontWeight="SemiBold" Foreground="#4E776B"/><TextBlock Text="Продолжай в том же духе ♡" FontSize="15" Foreground="#78958B" Margin="0,6,0,0"/></StackPanel>
-     </Border>
     </StackPanel>
    </ScrollViewer>
   </Border>

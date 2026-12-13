@@ -98,6 +98,11 @@ public partial class MainWindow : Window
         if (IsInitialized) RefreshTasks();
     }
 
+    private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (IsInitialized) RefreshTasks();
+    }
+
     private void Manager_TasksChanged(object? sender, TaskChangedEventArgs e) => RefreshTasks();
 
     private void RefreshTasks()
@@ -105,7 +110,15 @@ public partial class MainWindow : Window
         if (!IsInitialized) return;
         string filter = (StatusFilter.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Все задачи";
         string sort = (SortBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "По сроку";
-        TasksList.ItemsSource = _manager.GetTasks(filter, sort).ToList();
+        string search = SearchBox?.Text?.Trim() ?? string.Empty;
+        IEnumerable<TaskItem> visibleTasks = _manager.GetTasks(filter, sort);
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            visibleTasks = visibleTasks.Where(task =>
+                task.Title.Contains(search, StringComparison.CurrentCultureIgnoreCase) ||
+                task.Description.Contains(search, StringComparison.CurrentCultureIgnoreCase));
+        }
+        TasksList.ItemsSource = visibleTasks.ToList();
         TotalCountText.Text = _manager.Tasks.Count.ToString();
         DoneCountText.Text = _manager.CompletedCount.ToString();
         RemainingCountText.Text = _manager.ActiveCount.ToString();
